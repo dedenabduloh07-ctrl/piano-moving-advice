@@ -6,12 +6,13 @@ Standard library only. Writes the judged text to /output/entry.txt
 import os
 
 TEXT = "Dad said 'never pay a man to move a piano,' so I still owe my cousin a hernia, a doorframe, and Thanksgiving."
+ENTRY_FILENAME = "entry.txt"
 
 
-def main():
+def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
+    path = os.path.join(out_dir, ENTRY_FILENAME)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(TEXT + "\n")
 
